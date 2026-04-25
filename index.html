@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="StyleAI — Seu consultor de moda inteligente. Analise seu look com IA e receba sugestões de combinações em tempo real." />
+    <meta name="theme-color" content="#08080c" />
+    <title>StyleAI — Consultor de Moda Inteligente</title>
+
+    <!-- Preconnect antes de qualquer font-display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Skip-link para acessibilidade (foco de teclado) -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Ambient Background (decorativo, oculto para leitores de tela) -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Navegação principal">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" aria-label="StyleAI — Início">
+                <span class="logo-icon" aria-hidden="true">◆</span>
+                <span class="logo-text">Style<span class="logo-accent">AI</span></span>
+            </a>
+
+            <!-- Links visíveis em desktop -->
+            <ul class="nav-links" role="list" id="nav-links">
+                <li><a href="#home" class="nav-link active" aria-current="page">Início</a></li>
+                <li><a href="#scanner" class="nav-link">Scanner</a></li>
+                <li><a href="#dicas" class="nav-link">Dicas</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+            </ul>
+
+            <!-- Hamburguer acessível para mobile -->
+            <button class="nav-toggle" id="nav-toggle" aria-controls="nav-links" aria-expanded="false"
+                aria-label="Abrir menu de navegação" type="button">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home" aria-labelledby="hero-heading">
+            <div class="hero-content">
+                <div class="hero-badge" aria-label="Tecnologia: Teachable Machine">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    Powered by Teachable Machine
+                </div>
+                <h1 class="hero-title" id="hero-heading">
+                    Vista-se melhor com
+                    <span class="hero-title-accent">Inteligência Artificial</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Mostre sua roupa pra câmera e a IA identifica o estilo — casual, esportivo
+                    ou formal — e sugere combinações pra montar o look completo.
+                </p>
+                <div class="hero-actions">
+                    <a href="#scanner" class="btn btn-primary" id="hero-cta">
+                        <span>Iniciar Análise</span>
+                        <!-- SVG decorativo, oculto para screen readers -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                            focusable="false">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="#dicas" class="btn btn-ghost">
+                        <span>Ver Dicas de Moda</span>
+                    </a>
+                </div>
+                <div class="hero-stats" aria-label="Estatísticas do StyleAI">
+                    <div class="stat">
+                        <span class="stat-number" aria-label="3 categorias">3</span>
+                        <span class="stat-label">Categorias</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat">
+                        <span class="stat-number" aria-label="Combinações infinitas">∞</span>
+                        <span class="stat-label">Combinações</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat">
+                        <span class="stat-number">AI</span>
+                        <span class="stat-label">Tempo Real</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-card">
+                    <div class="hero-card-inner">
+                        <div class="card-category casual">Casual</div>
+                        <div class="card-category sporty">Esportiva</div>
+                        <div class="card-category formal">Formal</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scanner Section -->
+        <section class="scanner-section" id="scanner" aria-labelledby="scanner-heading">
+            <div class="section-header">
+                <span class="section-tag">Experimente Agora</span>
+                <h2 class="section-title" id="scanner-heading">Mostre seu <span class="text-gradient">Look</span></h2>
+                <p class="section-desc">Ligue a câmera, aponte pra roupa e veja a mágica acontecer</p>
+            </div>
+
+            <div class="scanner-grid">
+                <!-- Webcam Panel -->
+                <div class="scanner-panel webcam-panel">
+                    <div class="panel-header" aria-hidden="true">
+                        <div class="panel-dot"></div>
+                        <span>Câmera ao Vivo</span>
+                    </div>
+                    <div class="webcam-wrapper" id="webcam-wrapper">
+                        <!-- Placeholder inicial -->
+                        <div class="webcam-placeholder" id="webcam-placeholder" aria-live="polite">
+                            <div class="placeholder-icon" aria-hidden="true">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                    <circle cx="12" cy="13" r="4" />
+                                </svg>
+                            </div>
+                            <p>Clique para ativar a câmera</p>
+                        </div>
+
+                        <!-- Container do canvas da webcam -->
+                        <div id="webcam-container" role="img" aria-label="Feed da câmera para análise de roupas"></div>
+
+                        <!-- Overlay de scan (decorativo) -->
+                        <div class="scanner-overlay" id="scanner-overlay" aria-hidden="true">
+                            <div class="scan-corner tl"></div>
+                            <div class="scan-corner tr"></div>
+                            <div class="scan-corner bl"></div>
+                            <div class="scan-corner br"></div>
+                            <div class="scan-line" id="scan-line"></div>
+                        </div>
+                    </div>
+
+                    <!--
+            MELHORIA: onclick removido — evento registrado via JS (script.js).
+            Isso separa comportamento de marcação e facilita testes/manutenção.
+          -->
+                    <button type="button" class="btn btn-primary btn-full" id="start-btn" aria-live="polite">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                            focusable="false">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        <span>Ativar Câmera</span>
+                    </button>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="scanner-panel results-panel" aria-live="polite" aria-label="Resultados da análise">
+                    <div class="panel-header" aria-hidden="true">
+                        <div class="panel-dot dot-green"></div>
+                        <span>Análise em Tempo Real</span>
+                    </div>
+
+                    <!-- Prediction Bars -->
+                    <div class="predictions" id="predictions" role="status" aria-label="Probabilidade por estilo">
+                        <div class="prediction-item" id="pred-casual">
+                            <div class="pred-header">
+                                <span class="pred-emoji" aria-hidden="true">👕</span>
+                                <span class="pred-name">Casual</span>
+                                <span class="pred-value" id="val-casual" aria-live="polite">0%</span>
+                            </div>
+                            <div class="pred-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                                aria-valuemax="100" aria-label="Casual">
+                                <div class="pred-fill casual-fill" id="fill-casual" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="prediction-item" id="pred-sporty">
+                            <div class="pred-header">
+                                <span class="pred-emoji" aria-hidden="true">🏃</span>
+                                <span class="pred-name">Esportiva</span>
+                                <span class="pred-value" id="val-sporty" aria-live="polite">0%</span>
+                            </div>
+                            <div class="pred-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                                aria-valuemax="100" aria-label="Esportiva">
+                                <div class="pred-fill sporty-fill" id="fill-sporty" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="prediction-item" id="pred-formal">
+                            <div class="pred-header">
+                                <span class="pred-emoji" aria-hidden="true">👔</span>
+                                <span class="pred-name">Formal</span>
+                                <span class="pred-value" id="val-formal" aria-live="polite">0%</span>
+                            </div>
+                            <div class="pred-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                                aria-valuemax="100" aria-label="Formal">
+                                <div class="pred-fill formal-fill" id="fill-formal" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detected Style -->
+                    <div class="detected-style" id="detected-style">
+                        <div class="style-badge" id="style-badge" role="status">
+                            <span class="style-icon" id="style-icon" aria-hidden="true">🔍</span>
+                            <span class="style-text" id="style-text">Aguardando análise...</span>
+                        </div>
+                    </div>
+
+                    <!-- Suggestion Cards -->
+                    <div class="suggestions" id="suggestions">
+                        <h3 class="suggestions-title" id="suggestions-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            Sugestões de Combinações
+                        </h3>
+                        <div class="suggestion-cards" id="suggestion-cards" aria-live="polite">
+                            <div class="suggestion-placeholder">
+                                <p>Ative a câmera para receber sugestões personalizadas ✨</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section" id="dicas" aria-labelledby="dicas-heading">
+            <div class="section-header">
+                <span class="section-tag">Guia Rápido</span>
+                <h2 class="section-title" id="dicas-heading">Dicas de <span class="text-gradient">Estilo</span></h2>
+                <p class="section-desc">O básico que todo mundo deveria saber antes de montar um look</p>
+            </div>
+
+            <div class="tips-grid">
+                <article class="tip-card" id="tip-colors">
+                    <div class="tip-icon" aria-hidden="true">🎨</div>
+                    <h3>Roda das Cores</h3>
+                    <p>Cores complementares criam contraste e impacto visual. Tons análogos oferecem harmonia. Use a
+                        regra
+                        60-30-10: 60% cor base, 30% secundária, 10% destaque.</p>
+                    <div class="tip-colors-demo" aria-label="Paleta de cores exemplo" role="img">
+                        <span style="background: #2D3436" title="Grafite escuro"></span>
+                        <span style="background: #636E72" title="Cinza médio"></span>
+                        <span style="background: #DFE6E9" title="Cinza claro"></span>
+                        <span style="background: #D4A574" title="Caramelo"></span>
+                        <span style="background: #E17055" title="Terracota"></span>
+                    </div>
+                </article>
+
+                <article class="tip-card" id="tip-basics">
+                    <div class="tip-icon" aria-hidden="true">👔</div>
+                    <h3>Peças Básicas</h3>
+                    <p>Todo guarda-roupa precisa de: camiseta branca, jeans escuro, blazer neutro, tênis branco e uma
+                        boa
+                        jaqueta. Com essas peças, você cria dezenas de looks diferentes.</p>
+                    <div class="tip-tag-list" aria-label="Peças essenciais">
+                        <span class="tip-tag">Camiseta Branca</span>
+                        <span class="tip-tag">Jeans Escuro</span>
+                        <span class="tip-tag">Blazer</span>
+                        <span class="tip-tag">Tênis Branco</span>
+                    </div>
+                </article>
+
+                <article class="tip-card" id="tip-occasions">
+                    <div class="tip-icon" aria-hidden="true">📅</div>
+                    <h3>Dress Code</h3>
+                    <p>Adapte-se à ocasião! Casual para o dia a dia, smart casual para encontros, business casual para o
+                        trabalho e formal para eventos especiais.</p>
+                    <div class="tip-occasions-list">
+                        <div class="occasion">
+                            <span class="occ-dot" style="background: #55efc4" aria-hidden="true"></span>
+                            <span>Casual → Conforto</span>
+                        </div>
+                        <div class="occasion">
+                            <span class="occ-dot" style="background: #74b9ff" aria-hidden="true"></span>
+                            <span>Esporte → Performance</span>
+                        </div>
+                        <div class="occasion">
+                            <span class="occ-dot" style="background: #a29bfe" aria-hidden="true"></span>
+                            <span>Formal → Elegância</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tip-card tip-card-wide" id="tip-quiz">
+                    <div class="tip-icon" aria-hidden="true">🧠</div>
+                    <h3>Quiz Rápido de Estilo</h3>
+                    <p>Descubra qual estilo combina mais com você!</p>
+                    <div class="quiz-container" id="quiz-container">
+                        <!--
+              MELHORIA: onclicks removidos — quiz renderizado e gerenciado
+              100% via JS, sem misturar comportamento no HTML.
+            -->
+                        <div class="quiz-question" id="quiz-question" aria-live="polite">
+                            <p id="quiz-q-text"></p>
+                            <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-q-text">
+                            </div>
+                        </div>
+                        <div class="quiz-result hidden" id="quiz-result" aria-live="assertive">
+                            <div class="quiz-result-icon" id="quiz-result-icon" aria-hidden="true">👕</div>
+                            <p id="quiz-result-text"></p>
+                            <!-- Evento registrado via JS -->
+                            <button class="btn btn-ghost btn-sm" id="reset-quiz-btn" type="button">
+                                Jogar Novamente
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="sobre" aria-labelledby="sobre-heading">
+            <div class="section-header">
+                <span class="section-tag">Sobre o Projeto</span>
+                <h2 class="section-title" id="sobre-heading">Como <span class="text-gradient">Funciona</span></h2>
+            </div>
+            <ol class="about-grid" aria-label="Passos de funcionamento">
+                <li class="about-step" id="step-1">
+                    <div class="step-number" aria-hidden="true">01</div>
+                    <h3>Câmera</h3>
+                    <p>Você ativa a webcam e mostra a roupa que quer combinar. A câmera captura tudo em tempo real.</p>
+                </li>
+                <li class="about-step" id="step-2">
+                    <div class="step-number" aria-hidden="true">02</div>
+                    <h3>IA Analisa</h3>
+                    <p>O modelo treinado no Teachable Machine identifica se a peça é casual, esportiva ou formal.</p>
+                </li>
+                <li class="about-step" id="step-3">
+                    <div class="step-number" aria-hidden="true">03</div>
+                    <h3>Você Combina</h3>
+                    <p>Receba sugestões de peças, cores e acessórios que combinam com o que você está vestindo.</p>
+                </li>
+            </ol>
+            <div class="tech-badges" aria-label="Tecnologias utilizadas">
+                <span class="tech-badge">TensorFlow.js</span>
+                <span class="tech-badge">Teachable Machine</span>
+                <span class="tech-badge">Webcam API</span>
+                <span class="tech-badge">JavaScript</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-logo" aria-label="StyleAI">
+                <span class="logo-icon" aria-hidden="true">◆</span>
+                <span class="logo-text">Style<span class="logo-accent">AI</span></span>
+            </div>
+            <p class="footer-text">Feito com ♥ e Inteligência Artificial</p>
+            <p class="footer-sub">Projeto acadêmico — Teachable Machine × Fashion</p>
+        </div>
+    </footer>
+
+    <!-- Scripts — integrity hash ideal em produção (SRI) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"
+        defer></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
